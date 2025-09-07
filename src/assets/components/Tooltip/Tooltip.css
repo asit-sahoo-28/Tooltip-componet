@@ -1,0 +1,100 @@
+/* Tooltip.css */
+
+.tooltip-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  padding: 40px 20px;
+  flex-wrap: wrap; /* helps in mobile responsiveness */
+}
+
+.tooltip-icon-wrapper {
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.tooltip-icons {
+  font-size: 2.2rem;
+  transition: transform 0.3s ease;
+}
+
+.tooltip-icon-wrapper:hover .tooltip-icons {
+  transform: scale(1.2); /* zoom effect on hover */
+}
+
+.tooltip-box {
+  position: absolute;
+  bottom: 130%; /* place tooltip above */
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  background: #333;
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  animation: fadeSlideUp 0.3s forwards;
+  z-index: 10;
+}
+
+/* Tooltip arrow */
+.tooltip-box::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 6px;
+  border-style: solid;
+  border-color: #333 transparent transparent transparent;
+}
+
+/* Animation for tooltip */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* -------- Responsive -------- */
+
+/* Tablet */
+@media (max-width: 768px) {
+  .tooltip-container {
+    gap: 20px;
+    padding: 30px 15px;
+  }
+
+  .tooltip-icons {
+    font-size: 2rem;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .tooltip-container {
+    flex-direction: row;
+    gap: 15px;
+    padding: 20px 10px;
+  }
+
+  .tooltip-icons {
+    font-size: 1.8rem;
+  }
+
+  .tooltip-box {
+    font-size: 0.8rem;
+    padding: 5px 10px;
+  }
+}
